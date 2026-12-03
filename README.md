@@ -8,7 +8,7 @@ Write-ups of the interactive tools I build, mostly for my PhD coursework in the 
 - Process Node Graphics: static pages in `process-nodes/`, images in `images/process-nodes/`, write-up in `posts/process-nodes.html`
 - [The Bargaining Range](https://github.com/schubey/bargaining-range)
 - [Distribution Workbench](https://github.com/schubey/distribution-workbench)
-- [Government PhD Course Planner](https://github.com/Govt-Grad-Planner-Unofficial/Grad-Academic-Planner)
+- [Unofficial Government PhD Planner](https://github.com/Govt-Grad-Planner-Unofficial/Grad-Academic-Planner)
 
 ## How it's built
 
