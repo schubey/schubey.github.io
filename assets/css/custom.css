@@ -26,3 +26,24 @@
 .sponsor-slot:empty {
 	display: none;
 }
+
+/* Group headers on the Projects page (e.g. "Semiconductors"), each followed by its own grid of cards. */
+#main > .project-group {
+	padding: 4rem 4rem 1rem 4rem;
+	text-align: center;
+}
+
+#main > .project-group h2 {
+	margin: 0 0 0.5rem 0;
+}
+
+#main > .project-group p {
+	margin: 0;
+	text-align: center;
+}
+
+@media screen and (max-width: 736px) {
+	#main > .project-group {
+		padding: 2rem 2rem 0.5rem 2rem;
+	}
+}

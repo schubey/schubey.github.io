@@ -5,6 +5,7 @@ Source for my personal site: https://schubey.github.io/
 Write-ups of the interactive tools I build, mostly for my PhD coursework in the Government department at Cornell. Each tool lives in its own repo:
 
 - [Semiconductor Chokepoint Map](https://github.com/schubey/semiconductor-chokepoint-map)
+- Process Node Atlas: static pages in `process-nodes/`, images in `images/process-nodes/`, write-up in `posts/process-nodes.html`
 - [The Bargaining Range](https://github.com/schubey/bargaining-range)
 - [Distribution Workbench](https://github.com/schubey/distribution-workbench)
 - [Government PhD Course Planner](https://github.com/Govt-Grad-Planner-Unofficial/Grad-Academic-Planner)
