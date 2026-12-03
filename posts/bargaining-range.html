@@ -1,0 +1,141 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>The Bargaining Range — Schubey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="An interactive explainer of James Fearon's bargaining model of war. Move the sliders to see how private information, commitment problems and indivisible stakes can break a peace that should exist." />
+		<meta property="og:type" content="article" />
+		<meta property="og:title" content="The Bargaining Range — Schubey" />
+		<meta property="og:description" content="An interactive explainer of James Fearon's bargaining model of war. Move the sliders to see how private information, commitment problems and indivisible stakes can break a peace that should exist." />
+		<meta property="og:image" content="../images/bargaining-range.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo">Schubey</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a href="../index.html">Blog</a></li>
+							<li><a href="../projects.html">Projects</a></li>
+							<li><a href="../about.html">About</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a href="#" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+							<li><a href="#" class="icon brands fa-youtube"><span class="label">YouTube</span></a></li>
+							<li><a href="#newsletter" class="icon solid fa-envelope scrolly"><span class="label">Newsletter</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Post -->
+							<section class="post">
+								<header class="major">
+									<span class="date">September 28, 2026</span>
+									<h1>The Bargaining Range:<br />
+									why do wars happen at all?</h1>
+									<p>An interactive explainer of Fearon's classic puzzle: if war is always costly, why doesn't bargaining always win?</p>
+								</header>
+								<div class="image main"><a href="https://paul-schubert.github.io/bargaining-range/"><img src="../images/bargaining-range.png" alt="Screenshot of The Bargaining Range" /></a></div>
+								<p>War is expensive for everyone, so there should always be some negotiated deal that both sides prefer to fighting. In his 1995 paper <em>Rationalist Explanations for War</em>, James Fearon asked why bargaining ever fails, then. This tool lets you work through his answer by moving sliders instead of reading equations.</p>
+								<ul class="actions special">
+									<li><a href="https://paul-schubert.github.io/bargaining-range/" class="button primary icon solid fa-external-link-alt">Open the tool</a></li>
+								</ul>
+								<h2>What it walks through</h2>
+								<ol>
+									<li><strong>The setup:</strong> two states, one prize, and the odds and costs of fighting over it.</li>
+									<li><strong>The puzzle:</strong> the range of deals both sides prefer to war. Its width depends only on the costs of fighting, not on who's stronger.</li>
+									<li><strong>Private information:</strong> each side knows things about its own strength that the other can't see, and has a reason to bluff.</li>
+									<li><strong>Commitment problems:</strong> a deal is only as good as tomorrow's incentive to keep it, which shifting power or a first-strike advantage can undermine.</li>
+									<li><strong>Issue indivisibility:</strong> some prizes can't be split, and side payments may not make up the difference.</li>
+									<li><strong>The verdict:</strong> all three mechanisms read together against the baseline. Does the peace hold?</li>
+								</ol>
+								<h2>How it's built</h2>
+								<p>The interactive version is a single HTML page using plain JavaScript and SVG, with no libraries. I then rebuilt the same model two more ways to learn how the pieces fit together:</p>
+								<ul>
+									<li><strong>A Python module</strong> (<code>bargaining_range.py</code>) with the same math, so the logic can be read without any web code around it. It runs as a command-line script.</li>
+									<li><strong>A Flask web app</strong> (<code>app.py</code>) that imports that module and builds the results page on the server instead of in the browser. The same math answers both.</li>
+								</ul>
+								<p>Doing it three ways was a good way to see the difference between a page that computes in your browser and one where the server does the work.</p>
+								<!-- TODO: add your own notes, and a GitHub link to the Python/Flask version if you publish it. -->
+								<div class="post-cta">
+									<h3>Enjoyed this?</h3>
+									<p>Get the next build log in your inbox.</p>
+									<ul class="actions special">
+										<li><a href="#newsletter" class="button primary scrolly">Subscribe</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section id="newsletter">
+							<h3>Get new posts by email</h3>
+							<p>One email when something new ships. No spam, unsubscribe any time.</p>
+							<form method="post" action="#">
+								<div class="fields">
+									<div class="field">
+										<label for="email">Email</label>
+										<input type="email" name="email" id="email" placeholder="you@example.com" />
+									</div>
+								</div>
+								<ul class="actions">
+									<li><input type="submit" value="Subscribe" /></li>
+								</ul>
+							</form>
+						</section>
+						<section class="split contact">
+							<section class="alt">
+								<h3>About</h3>
+								<p>I build things and write about them. <a href="../about.html">More about me &rarr;</a></p>
+							</section>
+							<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="#" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+									<li><a href="#" class="icon brands alt fa-youtube"><span class="label">YouTube</span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; 2026 Schubey</li><li><a href="../privacy.html">Privacy &amp; disclosures</a></li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>

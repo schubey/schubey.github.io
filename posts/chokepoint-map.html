@@ -1,0 +1,141 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Semiconductor Chokepoint Map — Schubey</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="An interactive map of the semiconductor supply chain from a U.S. vantage point: every input from design to packaging, who supplies it by country, and the chokepoints, down to raw minerals." />
+		<meta property="og:type" content="article" />
+		<meta property="og:title" content="Semiconductor Chokepoint Map — Schubey" />
+		<meta property="og:description" content="An interactive map of the semiconductor supply chain from a U.S. vantage point: every input from design to packaging, who supplies it by country, and the chokepoints, down to raw minerals." />
+		<meta property="og:image" content="../images/chokepoint-map.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo">Schubey</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a href="../index.html">Blog</a></li>
+							<li><a href="../projects.html">Projects</a></li>
+							<li><a href="../about.html">About</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a href="#" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+							<li><a href="#" class="icon brands fa-youtube"><span class="label">YouTube</span></a></li>
+							<li><a href="#newsletter" class="icon solid fa-envelope scrolly"><span class="label">Newsletter</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Post -->
+							<section class="post">
+								<header class="major">
+									<span class="date">September 28, 2026</span>
+									<h1>Semiconductor Chokepoint Map:<br />
+									where the chip supply chain narrows</h1>
+									<p>Every input it takes to make a logic chip, who supplies it, and where the U.S. depends on others, down to the raw minerals.</p>
+								</header>
+								<div class="image main"><a href="https://paul-schubert.github.io/semiconductor-chokepoint-map/"><img src="../images/chokepoint-map.png" alt="Screenshot of the Semiconductor Chokepoint Map" /></a></div>
+								<p>Making a modern logic chip takes hundreds of inputs, from design software and lithography tools to specialty gases and minerals. For many of them, a single firm or a single country supplies most of the world. This map lays out the whole chain from a U.S. point of view and highlights where it narrows.</p>
+								<ul class="actions special">
+									<li><a href="https://paul-schubert.github.io/semiconductor-chokepoint-map/" class="button primary icon solid fa-external-link-alt">Open the map</a></li>
+								</ul>
+								<h2>What it shows</h2>
+								<ul>
+									<li><strong>The full chain:</strong> every input for a finished logic chip, laid out from design through fabrication to assembly, test and packaging. Arrows show what feeds what.</li>
+									<li><strong>Who supplies each input:</strong> each input's supply is broken down by country, and companies holding at least 20% of a market are linked to it, colored by headquarters country.</li>
+									<li><strong>Chokepoint flags:</strong> tags mark inputs where a single firm holds 80% or more, inputs the U.S. must buy from abroad, U.S. strongholds, and inputs where China supplies 25% or more.</li>
+									<li><strong>A raw-materials tier:</strong> minerals sit beneath the map, linked to the chip inputs they feed, to surface "dark-horse" chokepoints that rarely make the headlines.</li>
+									<li><strong>Four views:</strong> a flow diagram, a network web of inputs, companies and minerals, a vulnerability map that rates each chokepoint by dependence and replaceability, and an "ore to chip" view that extends the chain upstream through refining and extraction. Hover to trace connections, click any item for full shares and sources, and scroll to zoom.</li>
+								</ul>
+								<h2>How it's built</h2>
+								<p>It's a single HTML file that draws the map with <a href="https://d3js.org/">D3.js</a>. All of the data is embedded in the page, so there's no server or database.</p>
+								<h2>Data</h2>
+								<ul>
+									<li><strong>Supply-chain inputs and market shares:</strong> Georgetown's Center for Security and Emerging Technology (CSET), including CSET analysis of TechInsights data.</li>
+									<li><strong>Raw materials:</strong> USGS <em>Mineral Commodity Summaries 2026</em> (2025 estimates), the USGS Rare Earths Statistics page, and a Congressional Research Service brief from June 2026. Mineral shares are by country of production, not by company.</li>
+								</ul>
+								<p>Each item in the map lists its own sources when you click it. A print version of the ore-to-chip figure, with its numbered sources, is on <a href="https://github.com/Paul-Schubert/semiconductor-chokepoint-map/tree/main/figure">GitHub</a>.</p>
+								<!-- TODO: add your own notes: why you built this, what surprised you, what you'd add next. -->
+								<div class="post-cta">
+									<h3>Enjoyed this?</h3>
+									<p>Get the next build log in your inbox.</p>
+									<ul class="actions special">
+										<li><a href="#newsletter" class="button primary scrolly">Subscribe</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section id="newsletter">
+							<h3>Get new posts by email</h3>
+							<p>One email when something new ships. No spam, unsubscribe any time.</p>
+							<form method="post" action="#">
+								<div class="fields">
+									<div class="field">
+										<label for="email">Email</label>
+										<input type="email" name="email" id="email" placeholder="you@example.com" />
+									</div>
+								</div>
+								<ul class="actions">
+									<li><input type="submit" value="Subscribe" /></li>
+								</ul>
+							</form>
+						</section>
+						<section class="split contact">
+							<section class="alt">
+								<h3>About</h3>
+								<p>I build things and write about them. <a href="../about.html">More about me &rarr;</a></p>
+							</section>
+							<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="#" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+									<li><a href="#" class="icon brands alt fa-youtube"><span class="label">YouTube</span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; 2026 Schubey</li><li><a href="../privacy.html">Privacy &amp; disclosures</a></li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>

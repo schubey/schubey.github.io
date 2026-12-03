@@ -1,0 +1,28 @@
+/* Site-specific additions on top of Massively's main.css. Keep template overrides here so main.css stays upgradeable. */
+
+/* Affiliate / sponsorship disclosure shown at the top of posts that contain paid links. */
+.disclosure {
+	border-left: solid 3px #18bfef;
+	background: rgba(24, 191, 239, 0.06);
+	font-size: 0.8rem;
+	font-style: italic;
+	padding: 0.75rem 1rem;
+	margin: 0 0 2rem 0;
+}
+
+/* Newsletter call-to-action at the end of a post. */
+.post-cta {
+	border-top: solid 2px #eeeeee;
+	margin-top: 3rem;
+	padding-top: 2rem;
+	text-align: center;
+}
+
+.post-cta p {
+	text-align: center;
+}
+
+/* Reserved space for a future ad or sponsor unit. Hidden until it has content. */
+.sponsor-slot:empty {
+	display: none;
+}
