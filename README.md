@@ -4,9 +4,9 @@ Source for my personal site: https://schubey.github.io/
 
 Write-ups of the interactive tools I build, mostly for my PhD coursework in the Government department at Cornell. Each tool lives in its own repo:
 
-- [Semiconductor Chokepoint Map](https://github.com/Paul-Schubert/semiconductor-chokepoint-map)
-- [The Bargaining Range](https://github.com/Paul-Schubert/bargaining-range)
-- [Distribution Workbench](https://github.com/Paul-Schubert/distribution-workbench)
+- [Semiconductor Chokepoint Map](https://github.com/schubey/semiconductor-chokepoint-map)
+- [The Bargaining Range](https://github.com/schubey/bargaining-range)
+- [Distribution Workbench](https://github.com/schubey/distribution-workbench)
 - [Government PhD Course Planner](https://github.com/Govt-Grad-Planner-Unofficial/Grad-Academic-Planner)
 
 ## How it's built
