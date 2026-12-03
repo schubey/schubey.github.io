@@ -1,6 +1,6 @@
-# Paul Schubert — Projects & Build Notes
+# Schubey — Projects & Build Notes
 
-Source for my personal site: https://paul-schubert.github.io/
+Source for my personal site: https://schubey.github.io/
 
 Write-ups of the interactive tools I build, mostly for my PhD coursework in the Government department at Cornell. Each tool lives in its own repo:
 
