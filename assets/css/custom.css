@@ -47,3 +47,22 @@
 		padding: 2rem 2rem 0.5rem 2rem;
 	}
 }
+
+/* A section with only one card: center it instead of leaving it half-width on the left. */
+#main > .posts.single {
+	-moz-justify-content: center;
+	-webkit-justify-content: center;
+	-ms-justify-content: center;
+	justify-content: center;
+}
+
+#main > .posts.single > article {
+	border-left-width: 0;
+}
+
+/* Full citation for the paper a tool is built around. */
+.citation {
+	font-size: 0.85rem;
+	font-style: italic;
+	line-height: 1.6;
+}

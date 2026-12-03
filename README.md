@@ -2,7 +2,13 @@
 
 Source for my personal site: https://schubey.github.io/
 
-Write-ups of the interactive tools I build, mostly for my PhD coursework in the Government department at Cornell. Each tool lives in its own repo:
+Interactive tools and graphics I build during my PhD in the Government department at Cornell, organized into three sections:
+
+- `semiconductors.html`: semiconductor supply-chain tools and graphics (my research focus)
+- `ir-polisci.html`: tools for working through IR and political science papers, grouped by topic
+- `side-projects.html`: everything else
+
+`projects.html` is a short overview that links to all three. Tools that live in their own repos:
 
 - [Semiconductor Chokepoint Map](https://github.com/schubey/semiconductor-chokepoint-map)
 - Process Node Graphics: static pages in `process-nodes/`, images in `images/process-nodes/`, write-up in `posts/process-nodes.html`
