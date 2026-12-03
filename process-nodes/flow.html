@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>Flow: process node to manufacturer to end market</title>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0E14}
+a{color:#22D3EE}a:hover{color:#67E8F9}
+</style>
+<div style="position: relative; width: 1600px; height: 1320px; background: #0A0E14; color: #E6EDF3; font-family: 'Space Grotesk', system-ui, sans-serif; overflow: hidden">
+
+<svg aria-hidden="true" width="1600" height="1320" viewBox="0 0 1600 1320" style="position: absolute; left: 0; top: 0; width: 1600px; height: 1320px; fill: none; stroke-linecap: round">
+<path d="M 284 306.6 C 487.0 306.6, 487.0 302.8, 690 302.8" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 316.9 C 487.0 316.9, 487.0 384.8, 690 384.8" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 327.1 C 487.0 327.1, 487.0 468.2, 690 468.2" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 337.4 C 487.0 337.4, 487.0 565.0, 690 565.0" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="6 6"></path>
+<path d="M 284 412.3 C 487.0 412.3, 487.0 307.4, 690 307.4" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 426.0 C 487.0 426.0, 487.0 389.4, 690 389.4" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 439.7 C 487.0 439.7, 487.0 475.6, 690 475.6" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 516.3 C 487.0 516.3, 487.0 312.0, 690 312.0" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 530.0 C 487.0 530.0, 487.0 394.0, 690 394.0" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 543.7 C 487.0 543.7, 487.0 483.0, 690 483.0" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 618.6 C 487.0 618.6, 487.0 316.7, 690 316.7" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 628.9 C 487.0 628.9, 487.0 398.7, 690 398.7" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 639.1 C 487.0 639.1, 487.0 490.4, 690 490.4" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 649.4 C 487.0 649.4, 487.0 632.2, 690 632.2" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 720.9 C 487.0 720.9, 487.0 321.3, 690 321.3" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 727.8 C 487.0 727.8, 487.0 403.3, 690 403.3" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 734.6 C 487.0 734.6, 487.0 497.8, 690 497.8" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="6 6"></path>
+<path d="M 284 741.4 C 487.0 741.4, 487.0 639.6, 690 639.6" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 748.2 C 487.0 748.2, 487.0 715.1, 690 715.1" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 755.1 C 487.0 755.1, 487.0 797.1, 690 797.1" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 824.9 C 487.0 824.9, 487.0 326.0, 690 326.0" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 831.8 C 487.0 831.8, 487.0 408.0, 690 408.0" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 838.6 C 487.0 838.6, 487.0 647.0, 690 647.0" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 845.4 C 487.0 845.4, 487.0 724.4, 690 724.4" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 852.2 C 487.0 852.2, 487.0 806.4, 690 806.4" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 859.1 C 487.0 859.1, 487.0 880.6, 690 880.6" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 928.1 C 487.0 928.1, 487.0 330.6, 690 330.6" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 933.2 C 487.0 933.2, 487.0 412.6, 690 412.6" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 938.3 C 487.0 938.3, 487.0 654.4, 690 654.4" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 943.4 C 487.0 943.4, 487.0 733.6, 690 733.6" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 948.6 C 487.0 948.6, 487.0 815.6, 690 815.6" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 953.7 C 487.0 953.7, 487.0 893.0, 690 893.0" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 958.8 C 487.0 958.8, 487.0 965.7, 690 965.7" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 963.9 C 487.0 963.9, 487.0 1047.7, 690 1047.7" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 1032.1 C 487.0 1032.1, 487.0 335.2, 690 335.2" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 1037.2 C 487.0 1037.2, 487.0 417.2, 690 417.2" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 1042.3 C 487.0 1042.3, 487.0 661.8, 690 661.8" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 1047.4 C 487.0 1047.4, 487.0 742.9, 690 742.9" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 1052.6 C 487.0 1052.6, 487.0 824.9, 690 824.9" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 1057.7 C 487.0 1057.7, 487.0 905.4, 690 905.4" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 1062.8 C 487.0 1062.8, 487.0 984.3, 690 984.3" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 284 1067.9 C 487.0 1067.9, 487.0 1066.3, 690 1066.3" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 303.5 C 1113.0 303.5, 1113.0 306.6, 1316 306.6" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 309.7 C 1113.0 309.7, 1113.0 409.6, 1316 409.6" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 315.9 C 1113.0 315.9, 1113.0 514.6, 1316 514.6" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 322.1 C 1113.0 322.1, 1113.0 634.0, 1316 634.0" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 328.3 C 1113.0 328.3, 1113.0 721.6, 1316 721.6" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 334.5 C 1113.0 334.5, 1113.0 826.6, 1316 826.6" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 388.6 C 1113.0 388.6, 1113.0 316.9, 1316 316.9" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 401.0 C 1113.0 401.0, 1113.0 417.8, 1316 417.8" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 413.4 C 1113.0 413.4, 1113.0 836.9, 1316 836.9" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 470.6 C 1113.0 470.6, 1113.0 327.1, 1316 327.1" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 483.0 C 1113.0 483.0, 1113.0 524.9, 1316 524.9" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 495.4 C 1113.0 495.4, 1113.0 1034.6, 1316 1034.6" stroke="#F472B6" stroke-width="3.5" stroke-opacity="0.95"></path>
+<path d="M 910 565.0 C 1113.0 565.0, 1113.0 337.4, 1316 337.4" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="6 6"></path>
+<path d="M 910 633.1 C 1113.0 633.1, 1113.0 426.0, 1316 426.0" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 642.4 C 1113.0 642.4, 1113.0 535.1, 1316 535.1" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 651.6 C 1113.0 651.6, 1113.0 729.8, 1316 729.8" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 660.9 C 1113.0 660.9, 1113.0 929.6, 1316 929.6" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 716.6 C 1113.0 716.6, 1113.0 434.2, 1316 434.2" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 729.0 C 1113.0 729.0, 1113.0 545.4, 1316 545.4" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 741.4 C 1113.0 741.4, 1113.0 738.0, 1316 738.0" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 797.1 C 1113.0 797.1, 1113.0 442.4, 1316 442.4" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 806.4 C 1113.0 806.4, 1113.0 847.1, 1316 847.1" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 815.6 C 1113.0 815.6, 1113.0 937.8, 1316 937.8" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 824.9 C 1113.0 824.9, 1113.0 1044.9, 1316 1044.9" stroke="#F472B6" stroke-width="3.5" stroke-opacity="0.95"></path>
+<path d="M 910 883.7 C 1113.0 883.7, 1113.0 746.2, 1316 746.2" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 902.3 C 1113.0 902.3, 1113.0 946.0, 1316 946.0" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 965.7 C 1113.0 965.7, 1113.0 954.2, 1316 954.2" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 984.3 C 1113.0 984.3, 1113.0 1055.1, 1316 1055.1" stroke="#F472B6" stroke-width="3.5" stroke-opacity="0.95"></path>
+<path d="M 910 1043.1 C 1113.0 1043.1, 1113.0 754.4, 1316 754.4" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 1052.4 C 1113.0 1052.4, 1113.0 857.4, 1316 857.4" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 1061.6 C 1113.0 1061.6, 1113.0 962.4, 1316 962.4" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.55"></path>
+<path d="M 910 1070.9 C 1113.0 1070.9, 1113.0 1065.4, 1316 1065.4" stroke="#F472B6" stroke-width="3.5" stroke-opacity="0.95"></path>
+</svg>
+
+<div style="position: absolute; left: 64px; top: 64px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #22D3EE">SUPPLY_CHAIN // FLOW_MAP v2026.12</div>
+<h1 style="position: absolute; left: 64px; top: 92px; width: 1040px; margin: 0; font-size: 46px; line-height: 1.1; font-weight: 700; color: #F5F8FB">From process node to fab to finished product</h1>
+<p style="position: absolute; left: 64px; top: 156px; width: 1040px; margin: 0; font-size: 17px; line-height: 1.5; color: #9AA7B8">Each line is a link: a company manufacturing at that node (left), or a market that company supplies (right). Pink lines run into defense and aerospace, from companies with US defense programs or DoD Trusted Foundry accreditation.</p>
+
+<div style="position: absolute; left: 1176px; top: 64px; width: 360px; box-sizing: border-box; padding: 16px 18px; border: 1px solid #263244; border-radius: 10px; background: #0F151E; display: flex; flex-direction: column; gap: 9px; font-size: 13px; color: #C5CFDB">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #8B98A9">LEGEND</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 3px; border-radius: 2px; background: #22D3EE"></span>Leading-edge and advanced nodes (≤7nm); consumer and compute markets</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 3px; border-radius: 2px; background: #A78BFA"></span>Mature and legacy nodes (12nm and older)</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 3px; border-radius: 2px; background: #FBBF24"></span>Automotive and industrial markets</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 4px; border-radius: 2px; background: #F472B6"></span>Defense and aerospace</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 0; border-top: 3px dashed #9AA7B8"></span>Planned (not yet in volume)</span>
+</div>
+
+<div style="position: absolute; left: 64px; top: 268px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8B98A9">01 · PROCESS NODE</div>
+<div style="position: absolute; left: 690px; top: 268px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8B98A9">02 · MANUFACTURER · FOOTPRINT</div>
+<div style="position: absolute; left: 1316px; top: 268px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8B98A9">03 · END MARKET</div>
+
+<div style="position: absolute; left: 64px; top: 290px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #22D3EE; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #22D3EE">2nm-class</b><br>Leading edge · since Q4 2025</span></div>
+<div style="position: absolute; left: 64px; top: 394px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #22D3EE">3nm</b><br>Leading edge · since 2022</span></div>
+<div style="position: absolute; left: 64px; top: 498px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #22D3EE">5/4nm</b><br>Advanced · since 2020</span></div>
+<div style="position: absolute; left: 64px; top: 602px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #22D3EE">7/6nm</b><br>Advanced · since 2018</span></div>
+<div style="position: absolute; left: 64px; top: 706px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #A78BFA">16–12nm</b><br>Mid-range · since 2015</span></div>
+<div style="position: absolute; left: 64px; top: 810px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #A78BFA">28/22nm</b><br>Mature · since 2011</span></div>
+<div style="position: absolute; left: 64px; top: 914px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #A78BFA">65–40nm</b><br>Mature · since 2006–08</span></div>
+<div style="position: absolute; left: 64px; top: 1018px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #A78BFA">180–90nm</b><br>Legacy · since 1998–2004</span></div>
+
+<div style="position: absolute; left: 690px; top: 290px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">TSMC</b> · Taiwan<br>TW · Arizona · Japan · Nanjing</span></div>
+<div style="position: absolute; left: 690px; top: 372px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">Samsung</b> · S. Korea<br>Korea · Austin · Taylor, TX</span></div>
+<div style="position: absolute; left: 690px; top: 454px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #F472B6; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">Intel</b> · US<br><span style="color: #F9A8D4">Secure Enclave · RAMP-C</span></span></div>
+<div style="position: absolute; left: 690px; top: 536px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px dashed #4B5A70; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">Rapidus</b> · Japan<br>Hokkaido · volume from 2027</span></div>
+<div style="position: absolute; left: 690px; top: 618px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">SMIC</b> · China<br>On US Entity List since 2020</span></div>
+<div style="position: absolute; left: 690px; top: 700px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">UMC</b> · Taiwan<br>TW · Singapore · China · Japan</span></div>
+<div style="position: absolute; left: 690px; top: 782px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #F472B6; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">GlobalFoundries</b> · US<br><span style="color: #F9A8D4">Trusted 1A · Malta, NY</span></span></div>
+<div style="position: absolute; left: 690px; top: 864px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">Hua Hong / Nexchip</b><br>China · mature-node specialists</span></div>
+<div style="position: absolute; left: 690px; top: 946px; width: 220px; height: 58px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #F472B6; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">SkyWater</b> · US<br><span style="color: #F9A8D4">Trusted 1A · rad-hard 90nm</span></span></div>
+<div style="position: absolute; left: 690px; top: 1024px; width: 220px; height: 76px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; background: #111823; border: 1px solid #F472B6; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">Integrated makers</b><br>TI, Infineon, ST, onsemi, Microchip<br><span style="color: #F9A8D4">onsemi: Trusted 1A</span></span></div>
+
+<div style="position: absolute; left: 1316px; top: 290px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">AI and data centers</b><br>Accelerators, server CPUs</span></div>
+<div style="position: absolute; left: 1316px; top: 394px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">Smartphones</b><br>iPhone 18 Pro, Galaxy S26, Mate 80</span></div>
+<div style="position: absolute; left: 1316px; top: 498px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">PCs and laptops</b><br>Panther Lake notebooks</span></div>
+<div style="position: absolute; left: 1316px; top: 602px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">Game consoles</b><br>PS5, Xbox Series X</span></div>
+<div style="position: absolute; left: 1316px; top: 706px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #263244; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F5F8FB">Consumer electronics</b><br>TVs, displays, appliances</span></div>
+<div style="position: absolute; left: 1316px; top: 810px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #FBBF24; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #FCD34D">Automotive</b><br>MCUs, power, Tesla AI6 (2027)</span></div>
+<div style="position: absolute; left: 1316px; top: 914px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #111823; border: 1px solid #FBBF24; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #FCD34D">Industrial and IoT</b><br>Power ICs, sensors, control</span></div>
+<div style="position: absolute; left: 1316px; top: 1018px; width: 220px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #1A1220; border: 1px solid #F472B6; border-radius: 8px; font-size: 12px; line-height: 1.35; color: #9AA7B8"><span><b style="font-size: 16px; color: #F9A8D4">Defense and aerospace</b><br>Trusted, rad-hard, F-35 parts</span></div>
+
+<div style="position: absolute; left: 64px; top: 1120px; width: 1472px; height: 1px; background: #263244"></div>
+<div style="position: absolute; left: 64px; top: 1138px; width: 1472px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700; color: #22D3EE">3 + 1</span><span style="font-size: 13px; line-height: 1.45; color: #9AA7B8">companies make 2nm-class chips today (TSMC, Samsung, Intel); Rapidus targets volume in 2027</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700; color: #A78BFA">8</span><span style="font-size: 13px; line-height: 1.45; color: #9AA7B8">producer groups shown at 65nm and older, across Asia, the US and Europe</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700; color: #F472B6">4</span><span style="font-size: 13px; line-height: 1.45; color: #9AA7B8">producer groups with DoD Trusted accreditation or defense programs: Intel, GlobalFoundries, SkyWater, onsemi</span></div>
+</div>
+<p style="position: absolute; left: 64px; top: 1226px; width: 1472px; margin: 0; font-size: 11.5px; line-height: 1.5; color: #8B98A9">Lines show connections, not volumes. Dashed: Rapidus 2nm (volume H2 FY2027) and the UMC–Intel 12nm process (2027, Arizona). Links for Samsung at 65nm and older, Samsung and Intel at 7nm, and Rapidus's AI focus rest on general industry knowledge. Sources: TSMC 3Q26 6-K; Tom's Hardware fab roadmaps for TSMC, Samsung, Intel, Rapidus and trailing-edge foundries; heise (Intel Fab 52); TechInsights via Tom's (Kirin 9030 on SMIC N+3); TrendForce (SMIC/Hua Hong capacity, Aug 2026); GF Trusted accreditation (2023); SkyWater Fab 25 and RH90 releases; iConnect007 (onsemi Trusted, 2024); NIST CHIPS awards; Tom's (Apple A20 Pro); EE Times Japan teardowns. Full list on the grid board.</p>
+</div>
+</body>
+</html>
