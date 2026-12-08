@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of a Regression</title>
+<meta name="claude:search" content="An interactive, labelled diagram of regression. It marks observed values, fitted values, residuals, the mean lines, intercept and slope, and splits each deviation into explained and residual parts. Drag or randomize the data, and switch between a straight line, a quadratic curve, and models with a second group variable that show multiple regression, omitted variable bias and interactions. A study aid like a live textbook figure for a statistics or econometrics course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a precise study aid
+   IDEA a labelled figure from a statistics textbook, made live
+   PICTURE a large scatterplot with the fitted model; one chosen point carries every label
+   COLOUR deep green ground, white points, lime fit, coral residuals, cyan explained part, gold fitted values, sky blue second group
+   TYPE Inter Tight 700 + Inter
+   LAYOUT laptop: title across the top, chart left with a live readout right; phone: title, chart, controls, readout */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1412);--ink:light-dark(#13201c,#e6eee9);--mute:light-dark(#52615c,#9db0a8);--rule:light-dark(#dbe3df,#24322d);--g:light-dark(#00463c,#03302a);--g2:light-dark(#0b5649,#0a3d35);--coral:light-dark(#c63c25,#ff7a63);--lime:light-dark(#467300,#b9e86a);--cyan:light-dark(#067789,#6ad1e3);--gold:light-dark(#8f6800,#ffd23f);--sky:light-dark(#2a6fc0,#9cc9ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--g);color:#fff}
+h1{font:700 clamp(32px,4.6vw,50px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{margin:0 0 22px;max-width:66ch;color:#d5e6df}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:22px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:480px;background:var(--g2);border-radius:12px}
+@media(max-width:600px){.fig{min-height:380px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+.fig>svg:focus-visible{box-shadow:0 0 0 3px #c8f07a;border-radius:12px}
+svg text{paint-order:stroke;stroke:var(--g2);stroke-width:4px;stroke-linejoin:round;font-family:Inter,system-ui,sans-serif}
+.tk{font-size:13px}
+.lb{font-size:14px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:14px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#bcd4cb}
+.ctl select{font:16px Inter,sans-serif;color:#fff;background:var(--g);border:1px solid rgba(255,255,255,.35);border-radius:8px;min-height:44px;padding:0 10px;max-width:100%}
+.rg{display:flex;align-items:center;gap:10px;min-height:44px}
+.rg input{accent-color:#c8f07a;width:130px}
+.rg output{font-weight:600;color:#fff;min-width:2ch;font-variant-numeric:tabular-nums}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tg button,.nav button,.ctl button{font:500 15px/1 Inter,sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tg button:hover,.nav button:hover,.ctl button:hover{border-color:#fff}
+.tg button[aria-pressed=true]{background:#fff;color:#00463c;border-color:#fff}
+.ctl #rand{background:#c8f07a;color:#00463c;border-color:#c8f07a;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c8f07a;outline-offset:2px}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.hint{font-size:14px;color:#bcd4cb;margin:10px 0 0}
+.read{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:18px}
+.read h2{font:600 14px/1.3 Inter,sans-serif;color:#bcd4cb;margin:20px 0 8px}
+.read h2:first-child{margin-top:0}
+.eq{font:700 clamp(21px,2.2vw,25px)/1.3 "Inter Tight",sans-serif}
+.eq b{color:#c8f07a}
+.eq .t{white-space:nowrap}
+.ins{font-size:14px;color:#d5e6df;margin:0;line-height:1.65}
+.ins b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg{display:inline-flex;align-items:center;gap:6px;margin-right:12px;white-space:nowrap}
+.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.lg i.dash{width:16px;height:0;border-top:2px dashed #fff;border-radius:0}
+.rows{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;margin:0;font-size:15px}
+.rows dt{color:#d5e6df}
+.rows dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.nav{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.nav span{flex:1;font-weight:600}
+.nav button{padding:0 14px}
+.split{font-size:14px;color:#d5e6df;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.12);margin:6px 0 12px}
+.bar i{display:block;height:100%}
+.ok{font-size:14px;color:#c8f07a;margin:12px 0 0}
+.warn{font-size:14px;color:#ffb3a6;margin:8px 0 0}
+.low h2{font:700 clamp(24px,3vw,32px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0 0 40px;padding:0;list-style:none}
+@media(max-width:720px){.gl{grid-template-columns:minmax(0,1fr)}}
+.gl li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
+.sym{font:700 23px/1.15 "Inter Tight",sans-serif;white-space:nowrap}
+.gl b{display:block}
+.gl p{margin:2px 0 0;color:var(--mute)}
+.f{color:var(--ink);font-weight:500;white-space:nowrap}
+.facts{margin:0 0 40px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media(max-width:720px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts li{padding:14px 0;border-top:1px solid var(--rule)}
+.facts b{display:block}
+.facts span{color:var(--mute)}
+.low a{color:var(--ink)}
+</style>
+</head>
+<body>
+<section class="band top">
+<div class="wrap">
+<h1>Anatomy of a regression</h1>
+<p class="lede">Every part of a fitted regression, labelled on one picture. Tap a point to inspect it, drag or randomize the data, and switch to a curve or a model with a second variable.</p>
+<div class="stage">
+<div>
+<div class="fig"><svg id="plot" tabindex="0" role="img" aria-label="Scatterplot with a fitted regression. The selected point is labelled with its observed value, fitted value and residual."></svg></div>
+<div class="ctl">
+<label for="model">Model
+<select id="model">
+<option value="line">Straight line</option>
+<option value="quad">Quadratic (curve)</option>
+<option value="grp">Line + group (multiple regression)</option>
+<option value="int">Line × group (interaction)</option>
+</select></label>
+<label for="shape">Data
+<select id="shape">
+<option value="start">Starting example</option>
+<option value="straight">Straight, with noise</option>
+<option value="curved">Curved (an arch)</option>
+<option value="groups">Two groups</option>
+<option value="slopes">Two groups, different slopes</option>
+</select></label>
+<label for="n">Points
+<span class="rg"><input type="range" id="n" min="5" max="30" value="15"><output id="nv" for="n">15</output></span></label>
+<button id="rand">Randomize</button>
+<button id="reset">Reset</button>
+</div>
+<div class="tg" id="tg">
+<button data-k="res"><span class="sw" style="background:#ff7a63"></span>Residuals</button>
+<button data-k="gd"><span class="sw" style="background:#c8f07a"></span>Means, intercept, slope</button>
+<button data-k="dec"><span class="sw" style="background:#6ad1e3"></span>Split Yᵢ − Ȳ</button>
+<button data-k="sq"><span class="sw" style="background:rgba(255,122,99,.45);border-radius:2px"></span>Squared residuals</button>
+<button data-k="tru"><span class="sw" style="border:2px dotted #fff;background:none"></span>True line (unknown)</button>
+</div>
+<p class="hint">Drag a point to move it, or select the chart and use the arrow keys. Try curved data with a straight line, then switch the model to quadratic. All data here are made up.</p>
+</div>
+<aside class="read" aria-live="polite">
+<h2>Fitted model</h2>
+<div class="eq" id="eq"></div>
+<h2>What this model says</h2>
+<p class="ins" id="ins"></p>
+<h2>Selected point</h2>
+<div class="nav"><span id="pi"></span><button id="prev" aria-label="Previous point">‹</button><button id="next" aria-label="Next point">›</button></div>
+<dl class="rows">
+<dt>Xᵢ, its X value</dt><dd id="xi"></dd>
+<dt id="rdt">Dᵢ, its group</dt><dd id="rdd"></dd>
+<dt>Yᵢ, observed</dt><dd id="yi"></dd>
+<dt id="fdt">Ŷᵢ, fitted</dt><dd id="fi" style="color:#ffd23f"></dd>
+<dt>ûᵢ = Yᵢ − Ŷᵢ, residual</dt><dd id="ui" style="color:#ff7a63"></dd>
+</dl>
+<p class="split">Yᵢ − Ȳ = (Ŷᵢ − Ȳ) + ûᵢ<br><span id="sp"></span></p>
+<h2>Whole sample</h2>
+<div class="bar"><i id="be" style="background:#6ad1e3"></i><i id="br" style="background:#ff7a63"></i></div>
+<dl class="rows">
+<dt>SST, total Σ(Yᵢ − Ȳ)²</dt><dd id="sst"></dd>
+<dt style="color:#6ad1e3">SSE, explained Σ(Ŷᵢ − Ȳ)²</dt><dd id="sse"></dd>
+<dt style="color:#ff7a63">SSR, residual Σûᵢ²</dt><dd id="ssr"></dd>
+<dt>R² = SSE ÷ SST</dt><dd id="r2" style="color:#c8f07a"></dd>
+<dt>Adjusted R²</dt><dd id="ar2"></dd>
+</dl>
+<p class="ok">Σûᵢ = <span id="su"></span> and ΣXᵢûᵢ = <span id="sxu"></span>, always, however you change the data.</p>
+<p class="warn" id="warn" hidden>This model can't be estimated with these data: one of its variables has no variation, or is an exact combination of the others (perfect collinearity).</p>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="band low">
+<div class="wrap">
+<h2>What each part means</h2>
+<ul class="gl">
+<li><span class="sym">Yᵢ</span><div><b>Observed value</b><p>The actual outcome for unit i. Each dot is one observation.</p></div></li>
+<li><span class="sym">Xᵢ</span><div><b>Regressor value</b><p>Where unit i sits on the horizontal axis. The model uses it to predict Y.</p></div></li>
+<li><span class="sym" style="color:var(--gold)">Ŷᵢ</span><div><b>Fitted (predicted) value</b><p>The height of the fitted line or curve at Xᵢ, for example <span class="f">Ŷᵢ = β̂₀ + β̂₁Xᵢ</span>. Units with the same X (and group) get the same Ŷ.</p></div></li>
+<li><span class="sym" style="color:var(--coral)">ûᵢ</span><div><b>Residual</b><p>The vertical gap from the fit to the point: <span class="f">ûᵢ = Yᵢ − Ŷᵢ</span>. Positive above the line, negative below.</p></div></li>
+<li><span class="sym" style="color:var(--lime)">β̂₀</span><div><b>Intercept</b><p>The predicted Y when X = 0 (and D = 0), where the fit crosses the vertical axis. Only meaningful if X = 0 is near the data.</p></div></li>
+<li><span class="sym" style="color:var(--lime)">β̂₁</span><div><b>Slope</b><p>In the straight-line model, the change in predicted Y for a one-unit increase in X: the rise over a run of 1 in the small triangle.</p></div></li>
+<li><span class="sym">X̄, Ȳ</span><div><b>Sample means</b><p>The dashed lines. A straight OLS line always passes through their crossing, (X̄, Ȳ), the ring on the chart.</p></div></li>
+<li><span class="sym">uᵢ</span><div><b>Error, not residual</b><p>The gap from the point to the true relationship, which you never see. ûᵢ is its estimate, measured from the fitted model. Turn on the true line to compare them.</p></div></li>
+<li><span class="sym" style="color:var(--cyan)">Ŷᵢ − Ȳ</span><div><b>Explained part</b><p>How far the model moves point i from the mean. With the residual it adds up to the total: <span class="f">Yᵢ − Ȳ = (Ŷᵢ − Ȳ) + ûᵢ</span>.</p></div></li>
+<li><span class="sym" style="color:var(--lime)">R²</span><div><b>Goodness of fit</b><p>The share of the variation in Y the model accounts for: <span class="f">SSE ÷ SST</span>. Adjusted R² charges for each extra coefficient, so it only rises if a new term earns its place.</p></div></li>
+</ul>
+
+<h2>Beyond one straight line</h2>
+<ul class="facts">
+<li><b>Quadratic: Ŷ = β̂₀ + β̂₁X + β̂₂X²</b><span>Still linear regression, since it's linear in the β's, but the fit bends. The slope changes along the curve, β̂₁ + 2β̂₂X (the dashed tangent at the selected point), and it's zero at the turning point, X = −β̂₁ ÷ 2β̂₂.</span></li>
+<li><b>Line + group: Ŷ = β̂₀ + β̂₁X + β̂₂D</b><span>Multiple regression with a second variable D, a 0/1 group. The fit is two parallel lines, β̂₂ apart, and β̂₁ is now the slope holding D constant. The dashed line is the short regression without D. The gap between the two slopes is β̂₂ × δ̂₁, omitted variable bias, where δ̂₁ comes from regressing D on X.</span></li>
+<li><b>Line × group: Ŷ = β̂₀ + β̂₁X + β̂₂D + β̂₃(X·D)</b><span>An interaction. Each group gets its own slope: β̂₁ when D = 0, and β̂₁ + β̂₃ when D = 1. β̂₃ is the difference in slopes.</span></li>
+<li><b>Why a group and not a second continuous X?</b><span>With two continuous X's the fitted model is a flat plane in three dimensions, which can't be drawn honestly on a flat chart. A 0/1 variable slices that plane into lines you can see, and every formula on this page works the same way.</span></li>
+</ul>
+
+<h2>What OLS guarantees, and how to see it here</h2>
+<ul class="facts">
+<li><b>It chooses the fit with the smallest SSR.</b><span>Turn on squared residuals. The total coral area is as small as any fit of this form could make it, which is where "least squares" comes from.</span></li>
+<li><b>The residuals sum to zero.</b><span>Σûᵢ in the readout stays at 0.00 for every model and every dataset, because each model has an intercept.</span></li>
+<li><b>The residuals are uncorrelated with X.</b><span>ΣXᵢûᵢ also stays at 0.00. That's why residuals can't reveal an omitted variable that moves linearly with X.</span></li>
+<li><b>A straight line passes through (X̄, Ȳ).</b><span>Drag any point and the ring at the means moves, but it stays on the line.</span></li>
+<li><b>SST = SSE + SSR.</b><span>Each point's deviation splits exactly into explained plus residual. The squares only add up once you sum over all points, because the cross terms cancel.</span></li>
+<li><b>Residuals need not average zero at each X.</b><span>Pick curved data with the straight-line model. The line can't bend, so residuals turn negative at both ends and positive in the middle, the sign of a missing curve. Switch to quadratic and the pattern goes away.</span></li>
+</ul>
+<p class="hint" style="color:var(--mute)">Watch the names: this page follows Wooldridge (SSE explained, SSR residual). Some textbooks swap them and call the residual sum SSE, for "sum of squared errors".</p>
+<p class="hint" style="color:var(--mute)"><a href="../side-projects.html">More side projects</a></p>
+</div>
+</section>
+
+<script>
+{
+const s=document.getElementById('plot');
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const START=[[1,2.4,0],[2,2.9,1],[3,4.6,0],[4,4.1,1],[5,5.9,0],[6,6.4,1],[7,7.6,0],[8,6.6,1],[9,9.1,0],[10,8.4,1]];
+const XMAX=11,YMAX=12;
+const TRUE={start:x=>1+0.8*x,straight:x=>1+0.8*x,curved:x=>1+2.2*x-0.17*x*x,groups:(x,d)=>1.5+0.45*x+2.5*d,slopes:(x,d)=>2+0.3*x+d*(-1+0.6*x)};
+const NOISE={straight:1.1,curved:0.9,groups:0.8,slopes:0.7};
+const GROUPED={groups:true,slopes:true};
+const MODELS={
+  line:{k:2,row:(x,d)=>[1,x],names:['','X'],grp:false},
+  quad:{k:3,row:(x,d)=>[1,x,x*x],names:['','X','X²'],grp:false},
+  grp:{k:3,row:(x,d)=>[1,x,d],names:['','X','D'],grp:true},
+  int:{k:4,row:(x,d)=>[1,x,d,x*d],names:['','X','D','X·D'],grp:true}
+};
+const C={line:'#c8f07a',g1:'#9cc9ff',res:'#ff7a63',exp:'#6ad1e3',fit:'#ffd23f',faint:'rgba(255,255,255,.55)',grid:'rgba(255,255,255,.09)',axis:'rgba(255,255,255,.4)',tk:'rgba(255,255,255,.62)'};
+const on={res:true,gd:true,dec:false,sq:false,tru:false};
+let P=START.map(p=>p.slice()),sel=7,drag=-1,M=null,model='line',shape='start';
+const fmt=v=>{const r=Math.abs(v)<0.005?0:v;return (r<0?'−':'')+Math.abs(r).toFixed(2)};
+const ln=(x1,y1,x2,y2,c,w,ex)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex||''}/>`;
+const tx=(x,y,t,c,a,cl)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a||'start'}" class="${cl||'lb'}">${t}</text>`;
+const dot=(x,y,r,c,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${ex||''}/>`;
+const randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+
+function gen(n){
+  if(shape==='start')shape='straight';
+  const out=[];
+  for(let i=0;i<n;i++){
+    const x=0.5+Math.random()*10;
+    const d=shape==='groups'?(Math.random()<x/11?1:0):(Math.random()<0.5?1:0);
+    out.push([x,clamp(TRUE[shape](x,d)+NOISE[shape]*randn(),0.3,YMAX-0.3),d]);
+  }
+  if(out.every(p=>p[2]===out[0][2]))out[0][2]=1-out[0][2];
+  out.sort((a,b)=>a[0]-b[0]);
+  P=out;
+  let best=0;P.forEach((p,i)=>{if(Math.abs(p[0]-8)<Math.abs(P[best][0]-8))best=i});sel=best;
+  $('shape').value=shape;
+}
+
+function solve(A,b){
+  const k=b.length,a=A.map((r,i)=>[...r,b[i]]);let sc=1;
+  for(let i=0;i<k;i++)sc=Math.max(sc,Math.abs(a[i][i]));
+  for(let c=0;c<k;c++){
+    let piv=c;for(let r=c+1;r<k;r++)if(Math.abs(a[r][c])>Math.abs(a[piv][c]))piv=r;
+    if(Math.abs(a[piv][c])<1e-9*sc)return null;
+    const t=a[c];a[c]=a[piv];a[piv]=t;
+    for(let r=0;r<k;r++){if(r===c)continue;const f=a[r][c]/a[c][c];for(let j=c;j<=k;j++)a[r][j]-=f*a[c][j]}
+  }
+  return a.map((r,i)=>r[k]/r[i]);
+}
+function slr(xs,ys){
+  const n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;
+  for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2}
+  const b1=sxx>1e-9?sxy/sxx:0;return [my-b1*mx,b1];
+}
+function fit(){
+  const Mo=MODELS[model],n=P.length,k=Mo.k;
+  let mx=0,my=0;P.forEach(p=>{mx+=p[0];my+=p[1]});mx/=n;my/=n;
+  const A=Array.from({length:k},()=>Array(k).fill(0)),v=Array(k).fill(0);
+  P.forEach(p=>{const r=Mo.row(p[0],p[2]);for(let i=0;i<k;i++){v[i]+=r[i]*p[1];for(let j=0;j<k;j++)A[i][j]+=r[i]*r[j]}});
+  const b=n>k?solve(A,v):null;
+  const F={ok:!!b,b:b||Array(k).fill(0),mx,my,n,k};
+  F.at=(x,d)=>{const r=Mo.row(x,d);let t=0;for(let i=0;i<k;i++)t+=r[i]*F.b[i];return t};
+  F.slope=(x,d)=>model==='quad'?F.b[1]+2*F.b[2]*x:model==='int'?F.b[1]+F.b[3]*d:F.b[1];
+  let sst=0,sse=0,ssr=0,su=0,sxu=0;
+  P.forEach(p=>{const f=F.at(p[0],p[2]),u=p[1]-f;sst+=(p[1]-my)**2;sse+=(f-my)**2;ssr+=u*u;su+=u;sxu+=p[0]*u});
+  Object.assign(F,{sst,sse,ssr,su,sxu,r2:sst>0?1-ssr/sst:0});
+  F.adj=n>k?1-(1-F.r2)*(n-1)/(n-k):NaN;
+  const xs=P.map(p=>p[0]);F.short=slr(xs,P.map(p=>p[1]));F.aux=slr(xs,P.map(p=>p[2]));
+  return F;
+}
+
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const nw=W<520,m={l:nw?32:42,r:nw?12:22,t:16,b:nw?30:34};
+  const X=x=>m.l+x/XMAX*(W-m.l-m.r),Y=y=>H-m.b-y/YMAX*(H-m.t-m.b);
+  M={m,W,H};
+  const F=fit(),Mo=MODELS[model],showG=Mo.grp||!!GROUPED[shape],gs=Mo.grp?[0,1]:[0];
+  const path=(fn,steps)=>{let d='';for(let i=0;i<=steps;i++){const x=i/steps*XMAX;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return d};
+  const pc=d=>showG&&d?C.g1:'#fff';
+  let g=`<defs><clipPath id="cp"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath></defs>`;
+  for(let x=0;x<=10;x+=nw?2:1)g+=ln(X(x),m.t,X(x),H-m.b,C.grid,1)+tx(X(x),H-m.b+20,x,C.tk,'middle','tk');
+  for(let y=0;y<=12;y+=nw?4:2)g+=ln(m.l,Y(y),W-m.r,Y(y),C.grid,1)+tx(m.l-8,Y(y)+4,y,C.tk,'end','tk');
+  g+=ln(m.l,m.t,m.l,H-m.b,C.axis,1.5)+ln(m.l,H-m.b,W-m.r,H-m.b,C.axis,1.5);
+
+  let c='';
+  if(on.sq&&F.ok)P.forEach((p,i)=>{const px=X(p[0]),a=Y(p[1]),b=Y(F.at(p[0],p[2])),d=Math.abs(a-b),x0=px+d>W-m.r?px-d:px;
+    c+=`<rect x="${x0}" y="${Math.min(a,b)}" width="${d}" height="${d}" fill="${C.res}" fill-opacity="${i===sel?.32:.16}" stroke="${C.res}" stroke-opacity=".55"/>`});
+  if(on.tru)(GROUPED[shape]?[0,1]:[0]).forEach(d=>{c+=`<path d="${path(x=>TRUE[shape](x,d),60)}" fill="none" stroke="${d?C.g1:'#fff'}" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>`});
+  if(on.gd&&F.ok)c+=ln(m.l,Y(F.my),W-m.r,Y(F.my),C.faint,1,'stroke-dasharray="6 6"')+ln(X(F.mx),m.t,X(F.mx),H-m.b,C.faint,1,'stroke-dasharray="6 6"');
+  if(model==='grp'&&F.ok)c+=ln(X(0),Y(F.short[0]),X(XMAX),Y(F.short[0]+F.short[1]*XMAX),'#fff',1.5,'stroke-dasharray="8 6" stroke-opacity=".8"');
+  if(F.ok)gs.forEach(d=>{c+=`<path d="${path(x=>F.at(x,d),model==='quad'?90:1)}" fill="none" stroke="${d?C.g1:C.line}" stroke-width="3"/>`});
+  g+=`<g clip-path="url(#cp)">${c}</g>`;
+
+  if(on.res&&F.ok)P.forEach((p,i)=>{const px=X(p[0]),fy=Y(F.at(p[0],p[2]));
+    g+=ln(px,fy,px,Y(p[1]),C.res,i===sel?3:2,`stroke-opacity="${i===sel?1:.6}"`)+dot(px,fy,3,C.fit)});
+
+  if(on.gd&&F.ok){
+    g+=tx(m.l+8,Y(F.my)-8,'Ȳ = '+fmt(F.my),'#fff');
+    g+=tx(X(F.mx)+6,m.t+16,'X̄ = '+fmt(F.mx),'#fff');
+    if(model==='line'){
+      g+=`<circle cx="${X(F.mx)}" cy="${Y(F.my)}" r="7" fill="none" stroke="#fff" stroke-width="2"/>`;
+      if(!nw)g+=tx(X(F.mx)+11,Y(F.my)+(F.b[1]>=0?21:-11),'(X̄, Ȳ)','#fff');
+    }
+    const i0=F.at(0,0);
+    if(i0>=0&&i0<=YMAX)g+=dot(X(0),Y(i0),5,C.line)+tx(X(0)+9,Y(i0)+(F.slope(0,0)>=0?21:-11),nw?'β̂₀':'β̂₀ = '+fmt(F.b[0]),C.line);
+    if(model==='line'){
+      const l2=F.at(2,0),l3=F.at(3,0),ya=Y(l2),yb=Y(l3);
+      if(l2>=0&&l3>=0&&l2<=YMAX&&l3<=YMAX){
+        g+=ln(X(2),ya,X(2),yb,C.line,1.5)+ln(X(2),yb,X(3),yb,C.line,1.5);
+        g+=tx((X(2)+X(3))/2,yb+(F.b[1]>=0?-7:17),'1',C.line,'middle');
+        g+=tx(X(2)-6,(ya+yb)/2+5,nw?'β̂₁':'β̂₁ = '+fmt(F.b[1]),C.line,'end');
+      }
+    }
+  }
+  if(model==='grp'&&F.ok){const xs=XMAX-0.3,ys=F.short[0]+F.short[1]*xs;if(ys>0.5&&ys<YMAX-0.5)g+=tx(X(xs),Y(ys)+(F.short[1]>=0?20:-10),nw?'short':'short, no D','#fff','end')}
+  if(model==='quad'&&F.ok&&Math.abs(F.b[2])>1e-6){
+    const tp=-F.b[1]/(2*F.b[2]),ty=F.at(tp,0);
+    if(tp>0.2&&tp<XMAX-0.2&&ty>0.3&&ty<YMAX-0.3){
+      g+=`<rect x="-6" y="-6" width="12" height="12" transform="translate(${X(tp)} ${Y(ty)}) rotate(45)" fill="${C.line}" stroke="#0b5649" stroke-width="2"/>`;
+      g+=tx(X(tp),Y(ty)+(F.b[2]<0?-15:27),'turning point',C.line,'middle');
+    }
+  }
+
+  P.forEach((p,i)=>{if(i!==sel)g+=dot(X(p[0]),Y(p[1]),6,pc(p[2]))});
+
+  const p=P[sel];
+  if(F.ok&&p){
+    const px=X(p[0]),py=Y(p[1]),f=F.at(p[0],p[2]),pf=Y(f),up=p[1]>=f,sl=F.slope(p[0],p[2]);
+    const side=px>W-m.r-(nw?76:150)?-1:1,an=side>0?'start':'end',op=side>0?'end':'start';
+    if(model==='quad'){const h=1.4;g+=ln(X(p[0]-h),Y(f-sl*h),X(p[0]+h),Y(f+sl*h),C.line,2,'stroke-dasharray="5 4"')}
+    g+=ln(px,py,px,H-m.b,'rgba(255,255,255,.35)',1,'stroke-dasharray="2 4"');
+    g+=tx(px+side*6,H-m.b-8,'Xᵢ = '+fmt(p[0]),'#fff',an);
+    if(on.tru){const pt=Y(TRUE[shape](p[0],p[2]));
+      g+=ln(px-side*7,pt,px-side*7,py,'#fff',2,'stroke-dasharray="1 4" stroke-linecap="round"')+tx(px-side*13,(pt+py)/2+5,'uᵢ','#fff',op)}
+    if(on.dec){
+      const ym=Y(F.my),b1x=px+side*14,b2x=px+side*27;
+      g+=ln(b1x,ym,b1x,pf,C.exp,4)+ln(b1x,pf,b1x,py,C.res,4);
+      g+=ln(b2x,ym,b2x,py,'#fff',2)+ln(b2x-4,ym,b2x+4,ym,'#fff',2)+ln(b2x-4,py,b2x+4,py,'#fff',2);
+      const lx=b2x+side*8;let y1=(ym+pf)/2+5,y2=(pf+py)/2+5;
+      if(Math.abs(y1-y2)<18){const mid=(y1+y2)/2,dir=y1<y2?-1:1;y1=mid+dir*9;y2=mid-dir*9}
+      g+=tx(lx,y1,nw?'Ŷᵢ − Ȳ':'explained Ŷᵢ − Ȳ',C.exp,an)+tx(lx,y2,nw?'ûᵢ':'residual ûᵢ',C.res,an);
+      g+=tx(b2x,py<ym?ym+19:ym-9,nw?'Yᵢ − Ȳ':'total Yᵢ − Ȳ','#fff','middle');
+      if(!on.tru)g+=tx(px-side*12,py+(up?-8:18),'Yᵢ','#fff',op)+tx(px-side*12,pf+(up?18:-8),'Ŷᵢ',C.fit,op);
+    }else{
+      const lx=px+side*13,above=!up;let right=(sl>=0)!==above;
+      if(right&&px>W-m.r-110)right=false;else if(!right&&px-110<m.l)right=true;
+      g+=tx(lx,py+(up?-9:19),'Yᵢ = '+fmt(p[1]),'#fff',an)+tx(px+(right?13:-13),pf+(above?-9:19),'Ŷᵢ = '+fmt(f),C.fit,right?'start':'end');
+      if(on.res){const gap=Math.abs(py-pf),yy=gap>=46?(py+pf)/2+5:(up?py-29:py+39);g+=tx(lx,yy,'ûᵢ = '+fmt(p[1]-f),C.res,an)}
+    }
+    g+=`<circle cx="${px}" cy="${py}" r="13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>`;
+    g+=dot(px,pf,5,C.fit,'stroke="#0b5649" stroke-width="2"')+dot(px,py,8,pc(p[2]),'stroke="#00463c" stroke-width="2"');
+  }else if(p){
+    g+=dot(X(p[0]),Y(p[1]),8,pc(p[2]));
+  }
+  s.innerHTML=g;
+}
+
+function panel(){
+  const F=fit(),Mo=MODELS[model],p=P[sel],f=F.at(p[0],p[2]);
+  let h=`<span class="t">Ŷ = <b>${fmt(F.b[0])}</b></span>`;
+  for(let i=1;i<F.k;i++)h+=` <span class="t">${F.b[i]<0?'−':'+'} <b>${Math.abs(F.b[i]).toFixed(2)}</b>${Mo.names[i]}</span>`;
+  $('eq').innerHTML=h;
+  const legend='<span class="lg"><i style="background:#fff"></i>D = 0</span><span class="lg"><i style="background:#9cc9ff"></i>D = 1</span><span class="lg"><i class="dash"></i>short regression</span><br>';
+  let t='';
+  if(!F.ok)t='No estimates: see the note below.';
+  else if(model==='line')t=`Each extra unit of X raises Ŷ by <b>${fmt(F.b[1])}</b>. The line passes through (X̄, Ȳ), the ring on the chart.`;
+  else if(model==='quad'){
+    const sl=F.slope(p[0]);t=`Slope at the selected point, β̂₁ + 2β̂₂Xᵢ: <b>${fmt(sl)}</b>.`;
+    if(Math.abs(F.b[2])>1e-6){const tp=-F.b[1]/(2*F.b[2]);t+=` Turning point at X = −β̂₁ ÷ 2β̂₂ = <b>${fmt(tp)}</b>, a ${F.b[2]<0?'maximum':'minimum'}${tp<0||tp>XMAX?', off the chart':''}.`}
+  }else if(model==='grp')t=legend+`Slope holding D constant, β̂₁: <b>${fmt(F.b[1])}</b><br>Short slope, leaving D out: <b>${fmt(F.short[1])}</b><br>Bias = β̂₂ × δ̂₁ = ${fmt(F.b[2])} × ${fmt(F.aux[1])} = <b>${fmt(F.b[2]*F.aux[1])}</b><br>δ̂₁ is the slope from regressing D on X.`;
+  else t=legend.replace('<span class="lg"><i class="dash"></i>short regression</span>','')+`Slope when D = 0, β̂₁: <b>${fmt(F.b[1])}</b><br>Slope when D = 1, β̂₁ + β̂₃: <b>${fmt(F.b[1]+F.b[3])}</b><br>Difference in slopes, β̂₃: <b>${fmt(F.b[3])}</b>`;
+  $('ins').innerHTML=t;
+  $('fdt').textContent=model==='line'?'Ŷᵢ = β̂₀ + β̂₁Xᵢ, fitted':'Ŷᵢ, fitted';
+  $('rdt').hidden=$('rdd').hidden=!Mo.grp;
+  $('rdd').textContent=String(p[2]);
+  $('pi').textContent=`Point ${sel+1} of ${P.length}`;
+  $('xi').textContent=fmt(p[0]);
+  $('yi').textContent=fmt(p[1]);
+  $('fi').textContent=fmt(f);
+  $('ui').textContent=fmt(p[1]-f);
+  $('sp').textContent=`${fmt(p[1]-F.my)} = ${fmt(f-F.my)} + (${fmt(p[1]-f)})`;
+  $('sst').textContent=fmt(F.sst);
+  $('sse').textContent=fmt(F.sse);
+  $('ssr').textContent=fmt(F.ssr);
+  $('r2').textContent=F.r2.toFixed(3);
+  $('ar2').textContent=isNaN(F.adj)?'—':F.adj.toFixed(3);
+  $('be').style.width=(F.sst>0?100*F.sse/F.sst:0)+'%';
+  $('br').style.width=(F.sst>0?100*F.ssr/F.sst:0)+'%';
+  $('su').textContent=fmt(F.su);
+  $('sxu').textContent=fmt(F.sxu);
+  $('warn').hidden=F.ok;
+}
+
+function render(){draw();panel()}
+
+const pos=e=>{const r=s.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+const toData=(x,y)=>{const {m,W,H}=M;return [(x-m.l)/(W-m.l-m.r)*XMAX,(H-m.b-y)/(H-m.t-m.b)*YMAX]};
+s.addEventListener('pointerdown',e=>{
+  if(!M)return;const [mx,my]=pos(e),{m,W,H}=M;
+  const X=x=>m.l+x/XMAX*(W-m.l-m.r),Y=y=>H-m.b-y/YMAX*(H-m.t-m.b);
+  let best=-1,bd=26*26;
+  P.forEach((p,i)=>{const dx=X(p[0])-mx,dy=Y(p[1])-my,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}});
+  if(best<0)return;
+  sel=best;drag=best;s.setPointerCapture(e.pointerId);s.style.cursor='grabbing';e.preventDefault();render();
+});
+s.addEventListener('pointermove',e=>{
+  if(drag<0)return;const [x,y]=toData(...pos(e));
+  P[drag]=[clamp(x,0.2,XMAX-0.2),clamp(y,0.2,YMAX-0.2),P[drag][2]];render();
+});
+const end=()=>{drag=-1;s.style.cursor=''};
+s.addEventListener('pointerup',end);
+s.addEventListener('pointercancel',end);
+s.addEventListener('keydown',e=>{
+  const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];
+  if(!k)return;e.preventDefault();const p=P[sel];
+  P[sel]=[clamp(p[0]+k[0],0.2,XMAX-0.2),clamp(p[1]+k[1],0.2,YMAX-0.2),p[2]];render();
+});
+
+document.querySelectorAll('#tg button[data-k]').forEach(b=>{
+  const k=b.dataset.k;b.setAttribute('aria-pressed',on[k]);
+  b.addEventListener('click',()=>{on[k]=!on[k];b.setAttribute('aria-pressed',on[k]);render()});
+});
+const nIn=$('n');
+const reset=()=>{P=START.map(p=>p.slice());sel=7;shape='start';$('shape').value='start';render()};
+$('model').addEventListener('change',e=>{model=e.target.value;render()});
+$('shape').addEventListener('change',e=>{shape=e.target.value;if(shape==='start')reset();else{gen(+nIn.value);render()}});
+nIn.addEventListener('input',()=>{$('nv').textContent=nIn.value;gen(+nIn.value);render()});
+$('rand').addEventListener('click',()=>{gen(+nIn.value);render()});
+$('reset').addEventListener('click',reset);
+$('prev').addEventListener('click',()=>{sel=(sel+P.length-1)%P.length;render()});
+$('next').addEventListener('click',()=>{sel=(sel+1)%P.length;render()});
+
+const ro=new ResizeObserver(draw);ro.observe(s);
+render();
+}
+</script>
+</body>
+</html>
